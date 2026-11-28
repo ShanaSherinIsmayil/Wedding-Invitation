@@ -342,7 +342,7 @@ footer{text-align:center;font-family:'Mrs Saint Delafield','Pinyon Script',cursi
   var MUSIC_SRC='',SPOTIFY_ID='06vNG6CiV4k8oNA0wUUAO7';
   var mbtn=document.getElementById('music');
   var music=(function(){
-    var ctrl=null,audio=null,ready=false,want=false;
+    var ctrl=null,audio=null,ready=false,want=false,fresh=false;
     function ui(on){mbtn.classList.toggle('muted',!on);mbtn.setAttribute('aria-label',on?'Mute music':'Play music');mbtn.setAttribute('aria-pressed',on?'false':'true')}
     function play(){want=true;if(audio){var p=audio.play();if(p&&p.catch)p.catch(function(){ui(false)})}else if(ctrl&&ready)ctrl.play();ui(true)}
     function pause(){want=false;if(audio)audio.pause();else if(ctrl&&ready)ctrl.pause();ui(false)}
@@ -352,9 +352,10 @@ footer{text-align:center;font-family:'Mrs Saint Delafield','Pinyon Script',cursi
       window.onSpotifyIframeApiReady=function(api){
         api.createController(host,{uri:'spotify:track:'+SPOTIFY_ID,width:300,height:80},function(c){
           ctrl=c;
-          c.addListener('ready',function(){ready=true;if(want)c.play()});
+          c.addListener('ready',function(){ready=true;if(want){c.seek(0);c.play()}});
           c.addListener('playback_update',function(e){
             var d=e.data||{};
+            if(fresh&&!d.isPaused){fresh=false;if(d.position>2000)c.seek(0)}
             if(d.duration&&d.position>=d.duration-400&&want){c.seek(0);c.play();return}
             if(want||!d.isPaused)ui(!d.isPaused);
           });
@@ -363,7 +364,7 @@ footer{text-align:center;font-family:'Mrs Saint Delafield','Pinyon Script',cursi
       var sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.head.appendChild(sc);
     }
     mbtn.addEventListener('click',function(){if(mbtn.classList.contains('muted'))play();else pause()});
-    return{start:function(){mbtn.classList.add('show');play()}};
+    return{start:function(){mbtn.classList.add('show');fresh=true;if(audio)audio.currentTime=0;else if(ctrl&&ready)ctrl.seek(0);play()}};
   })();
 
   /* ----- sparkles over the whole page once opened ----- */
