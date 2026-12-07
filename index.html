@@ -138,7 +138,7 @@ main{max-width:560px;margin:0 auto;padding:0 16px;display:flow-root}
 .bgcard .pal .swatches{margin-top:0}
 .bgcard .pal .sw i{width:8cqw;height:8cqw;min-width:24px;min-height:24px;margin-bottom:.6cqw}
 .bgcard .pal .sw span{font-size:clamp(9px,2.4cqw,11.5px);color:var(--muted)}
-.bgcard.wish{min-height:calc(var(--u)*1.9);padding-left:calc(var(--u)*.12);padding-right:calc(var(--u)*.12)}
+.bgcard.wish{min-height:calc(var(--u)*2.3);padding-top:calc(var(--u)*.34);padding-bottom:calc(var(--u)*.4);padding-left:calc(var(--u)*.12);padding-right:calc(var(--u)*.12)}
 .bgcard.wish h2{font-size:clamp(24px,8cqw,40px)}
 .wl-form{width:100%;text-align:left}
 .wl-form label{display:block;margin:2.2cqw 0 .8cqw;font-size:clamp(11.5px,3.1cqw,14px);color:var(--deep)}
@@ -149,7 +149,8 @@ main{max-width:560px;margin:0 auto;padding:0 16px;display:flow-root}
 .wl-form .btn[disabled]{opacity:.6;cursor:default}
 .wl-status{min-height:1.4em;margin:1.6cqw 0 0;text-align:center;font-size:clamp(11.5px,3.1cqw,14px);color:var(--muted)}
 .wl-title{margin:5cqw 0 1.5cqw;font-family:'Cormorant Garamond',serif;font-size:clamp(16px,4.6cqw,22px);font-weight:600;color:var(--deep);text-align:center}
-.wl-list{width:100%;height:80cqw;max-height:460px;overflow-y:scroll;overscroll-behavior:contain;border-top:1px solid var(--lace);border-bottom:1px solid var(--lace);padding-top:2cqw;margin-top:1.4cqw;padding-right:4px;-webkit-overflow-scrolling:touch}
+.wl-list{width:100%;box-sizing:border-box;height:auto;max-height:520px;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;margin-top:1.4cqw;border-top:1px solid var(--lace);border-bottom:1px solid var(--lace);padding:2cqw 0 0;-webkit-overflow-scrolling:touch}
+.wl-list::-webkit-scrollbar{display:none}
 .wl-item{margin:0 0 2cqw;padding:2.2cqw 3cqw;border-left:3px solid var(--gold);background:rgba(255,253,246,.72);text-align:left}
 .wl-msg{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(13px,3.7cqw,17px);line-height:1.45;color:var(--deep);overflow-wrap:anywhere;white-space:pre-line}
 .wl-by{display:block;margin-top:1cqw;text-align:right;font-style:italic;font-size:clamp(11px,3cqw,13.5px);color:var(--muted)}
@@ -450,19 +451,46 @@ footer{text-align:center;font-family:'Mrs Saint Delafield','Pinyon Script',cursi
         nameI=document.getElementById('wname'),msgI=document.getElementById('wmsg'),items=[],last=0;
     function local(){try{return JSON.parse(localStorage.getItem('wishes')||'[]')}catch(e){return[]}}
     function saveLocal(){try{localStorage.setItem('wishes',JSON.stringify(items.slice(0,200)))}catch(e){}}
-    function render(){
-      list.textContent='';
-      if(!items.length){var p=document.createElement('p');p.className='wl-empty';p.textContent='Be the first to leave a wish \u{1F90D}';list.appendChild(p);return}
-      items.forEach(function(it){
-        var d=document.createElement('div'),m=document.createElement('p'),b=document.createElement('span');
-        d.className='wl-item';m.className='wl-msg';b.className='wl-by';
-        m.textContent='\u201C'+it.message+'\u201D';b.textContent='\u2014 '+it.name;
-        d.appendChild(m);d.appendChild(b);list.appendChild(d);
-      });
+    var pos=0,loopH=0,paused=false,resumeT=0,raf=0,lastT=0,lastSig='',SPEED=22; /* px per second: change for faster/slower scrolling */
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mk(it,clone){
+      var d=document.createElement('div'),m=document.createElement('p'),b=document.createElement('span');
+      d.className='wl-item';m.className='wl-msg';b.className='wl-by';
+      m.textContent='\u201C'+it.message+'\u201D';b.textContent='\u2014 '+it.name;
+      d.appendChild(m);d.appendChild(b);if(clone)d.setAttribute('aria-hidden','true');return d;
     }
+    function px(v){return parseFloat(v)||0}
+    function render(){
+      cancelAnimationFrame(raf);raf=0;list.textContent='';list.style.height='';pos=0;loopH=0;
+      if(!items.length){var p=document.createElement('p');p.className='wl-empty';p.textContent='Be the first to leave a wish \u{1F90D}';list.appendChild(p);return}
+      items.forEach(function(it){list.appendChild(mk(it,false))});
+      var kids=Array.prototype.slice.call(list.children),hs=kids.map(function(k){return k.offsetHeight+px(getComputedStyle(k).marginBottom)});
+      var best=0,k,w;
+      for(k=0;k<hs.length;k++){w=0;for(var q=k;q<k+3&&q<hs.length;q++)w+=hs[q];if(w>best)best=w}
+      var cs=getComputedStyle(list),extra=px(cs.paddingTop)+px(cs.paddingBottom)+px(cs.borderTopWidth)+px(cs.borderBottomWidth);
+      list.style.height=Math.min(best+extra,520)+'px';   /* shows at most 3 wishes at a time */
+      if(items.length>3){
+        items.forEach(function(it){list.appendChild(mk(it,true))});
+        loopH=list.children[kids.length].offsetTop-kids[0].offsetTop;
+        if(!reduce)start();
+      }
+    }
+    function tick(t){
+      if(!lastT)lastT=t;var dt=Math.min(t-lastT,100);lastT=t;
+      if(!paused&&loopH){pos+=SPEED*dt/1000;if(pos>=loopH)pos-=loopH;list.scrollTop=pos}
+      raf=requestAnimationFrame(tick);
+    }
+    function start(){lastT=0;raf=requestAnimationFrame(tick)}
+    function pause(){paused=true;clearTimeout(resumeT)}
+    function resume(){clearTimeout(resumeT);resumeT=setTimeout(function(){if(loopH){pos=list.scrollTop%loopH}paused=false},2500)}
+    ['mouseenter','touchstart','wheel'].forEach(function(ev){list.addEventListener(ev,pause,{passive:true})});
+    ['mouseleave','touchend','touchcancel'].forEach(function(ev){list.addEventListener(ev,resume,{passive:true})});
+    list.addEventListener('wheel',resume,{passive:true});
+    list.addEventListener('scroll',function(){if(paused&&loopH&&list.scrollTop>=loopH)list.scrollTop-=loopH},{passive:true});
+    window.addEventListener('resize',function(){if(items.length)render()});
     function load(){
       if(!WISHES_URL){items=local();render();return}
-      fetch(WISHES_URL+'?t='+Date.now()).then(function(r){return r.json()}).then(function(a){if(Array.isArray(a)){var top=list.scrollTop;items=a;render();list.scrollTop=top}}).catch(function(){if(!items.length){items=local();render()}});
+      fetch(WISHES_URL+'?t='+Date.now()).then(function(r){return r.json()}).then(function(a){if(Array.isArray(a)){var sig=JSON.stringify(a);if(sig!==lastSig){lastSig=sig;items=a;render()}}}).catch(function(){if(!items.length){items=local();render()}});
     }
     form.addEventListener('submit',function(e){
       e.preventDefault();
