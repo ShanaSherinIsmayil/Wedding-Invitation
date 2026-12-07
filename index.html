@@ -133,6 +133,27 @@ main{max-width:560px;margin:0 auto;padding:0 16px;display:flow-root}
 .rt{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .rt.top{transform:translateY(-18px)}
 .rt.in{opacity:1;transform:none}
+.bgcard .pal{width:100%;margin-top:2.2cqw}
+.bgcard .pal h3{margin:0 0 1.2cqw;font-family:'Cormorant Garamond',serif;font-size:clamp(12.5px,3.8cqw,17px);font-weight:600;letter-spacing:.03em;color:var(--deep);line-height:1.2}
+.bgcard .pal .swatches{margin-top:0}
+.bgcard .pal .sw i{width:8cqw;height:8cqw;min-width:24px;min-height:24px;margin-bottom:.6cqw}
+.bgcard .pal .sw span{font-size:clamp(9px,2.4cqw,11.5px);color:var(--muted)}
+.bgcard.wish{min-height:calc(var(--u)*1.9);padding-left:calc(var(--u)*.12);padding-right:calc(var(--u)*.12)}
+.bgcard.wish h2{font-size:clamp(24px,8cqw,40px)}
+.wl-form{width:100%;text-align:left}
+.wl-form label{display:block;margin:2.2cqw 0 .8cqw;font-size:clamp(11.5px,3.1cqw,14px);color:var(--deep)}
+.wl-form input,.wl-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--lace);border-radius:8px;background:rgba(255,253,246,.92);font:inherit;font-size:16px;color:var(--ink);padding:.55em .8em;line-height:1.4}
+.wl-form textarea{resize:vertical;min-height:4.6em}
+.wl-form input:focus,.wl-form textarea:focus{outline:2px solid var(--olive);outline-offset:1px}
+.wl-form .btn{display:block;width:100%;margin-top:3cqw;font-size:clamp(13px,3.6cqw,16px);cursor:pointer}
+.wl-form .btn[disabled]{opacity:.6;cursor:default}
+.wl-status{min-height:1.4em;margin:1.6cqw 0 0;text-align:center;font-size:clamp(11.5px,3.1cqw,14px);color:var(--muted)}
+.wl-list{width:100%;max-height:58cqw;overflow-y:auto;margin-top:1.4cqw;padding-right:4px;-webkit-overflow-scrolling:touch}
+.wl-item{margin:0 0 2cqw;padding:2.2cqw 3cqw;border-left:3px solid var(--gold);background:rgba(255,253,246,.72);text-align:left}
+.wl-msg{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(13px,3.7cqw,17px);line-height:1.45;color:var(--deep);overflow-wrap:anywhere;white-space:pre-line}
+.wl-by{display:block;margin-top:1cqw;text-align:right;font-style:italic;font-size:clamp(11px,3cqw,13.5px);color:var(--muted)}
+.wl-empty{margin:0;text-align:center;font-style:italic;font-size:clamp(12px,3.3cqw,15px);color:var(--muted)}
+.bgcard:nth-of-type(9){--fill:#ece6dc;--ti:var(--bgi);--tx:-1;--ts:100%;--tp:center;--tf:hue-rotate(12deg);--bi:var(--bgi2);--bx:1;--bs:130%;--bp:left;--bf:saturate(1.1)}
 .hint-c{width:max-content;max-width:92%;text-align:center;margin:22px auto 0;padding:3px 18px;border-radius:999px;background:rgba(250,246,233,.9)}
 .sheet .hint-c{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0 auto;line-height:1.6;z-index:2}
 .rule{width:56px;height:1px;background:var(--gold);margin:20px auto 22px}
@@ -276,13 +297,26 @@ footer{text-align:center;font-family:'Mrs Saint Delafield','Pinyon Script',cursi
   <section class="bgcard">
     <h2>Dress Code</h2>
     <div class="rule"></div>
-    <p class="lead">Optional, but we’d love to see shades of olive green.</p>
-    <div class="swatches">
-      <div class="sw"><i style="background:#c9d09a"></i><b>Light olive</b><span>#C9D09A</span></div>
-      <div class="sw"><i style="background:#8a9a4b"></i><b>Classic olive</b><span>#8A9A4B</span></div>
-      <div class="sw"><i style="background:#4b5a2a"></i><b>Deep olive</b><span>#4B5A2A</span></div>
-    </div>
-    <p class="note">Dress is totally optional — wear whatever makes you feel comfortable.</p>
+    <p class="lead">We’d love to see you in these shades.</p>
+    <div class="pal"><h3>Shades of olive green</h3><div class="swatches"><div class="sw"><i style="background:#c9d09a"></i><span>#C9D09A</span></div><div class="sw"><i style="background:#8a9a4b"></i><span>#8A9A4B</span></div><div class="sw"><i style="background:#4b5a2a"></i><span>#4B5A2A</span></div></div></div>
+    <div class="pal"><h3>Shades of lavender</h3><div class="swatches"><div class="sw"><i style="background:#e6ddf3"></i><span>#E6DDF3</span></div><div class="sw"><i style="background:#c3a9e0"></i><span>#C3A9E0</span></div><div class="sw"><i style="background:#8e6bb8"></i><span>#8E6BB8</span></div></div></div>
+    <div class="pal"><h3>Shades of pink</h3><div class="swatches"><div class="sw"><i style="background:#f8d9e0"></i><span>#F8D9E0</span></div><div class="sw"><i style="background:#eda6ba"></i><span>#EDA6BA</span></div><div class="sw"><i style="background:#d4668a"></i><span>#D4668A</span></div></div></div>
+    <p class="note">Dress code is totally optional — wear whatever makes you feel comfortable.</p>
+  </section>
+
+  <section class="bgcard wish">
+    <h2>A Little Love for the Couple</h2>
+    <div class="rule"></div>
+    <p class="lead">Share your wishes and blessings for us.</p>
+    <form class="wl-form" id="wform" novalidate>
+      <label for="wname">Your name</label>
+      <input id="wname" type="text" maxlength="40" autocomplete="name" placeholder="Name">
+      <label for="wmsg">Your message</label>
+      <textarea id="wmsg" maxlength="300" rows="3" placeholder="Write a few heartfelt words…"></textarea>
+      <button class="btn" type="submit" id="wbtn">Write a Wish &rsaquo;</button>
+      <p class="wl-status" id="wstatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="wl-list" id="wlist" aria-label="Wishes from guests"></div>
   </section>
 
   <section class="bgcard">
@@ -405,6 +439,41 @@ footer{text-align:center;font-family:'Mrs Saint Delafield','Pinyon Script',cursi
     }
     function loop(){drop();t=setTimeout(loop,1800+Math.random()*2400)}
     return{start:function(){if(reduce||t)return;drop();t=setTimeout(loop,2200)}};
+  })();
+
+  /* ----- guest wishes. Paste your Google Apps Script web-app URL below so every guest sees every wish ----- */
+  (function(){
+    var WISHES_URL='';
+    var form=document.getElementById('wform'),list=document.getElementById('wlist'),st=document.getElementById('wstatus'),btn=document.getElementById('wbtn'),
+        nameI=document.getElementById('wname'),msgI=document.getElementById('wmsg'),items=[],last=0;
+    function local(){try{return JSON.parse(localStorage.getItem('wishes')||'[]')}catch(e){return[]}}
+    function saveLocal(){try{localStorage.setItem('wishes',JSON.stringify(items.slice(0,200)))}catch(e){}}
+    function render(){
+      list.textContent='';
+      if(!items.length){var p=document.createElement('p');p.className='wl-empty';p.textContent='Be the first to leave a wish \u{1F90D}';list.appendChild(p);return}
+      items.forEach(function(it){
+        var d=document.createElement('div'),m=document.createElement('p'),b=document.createElement('span');
+        d.className='wl-item';m.className='wl-msg';b.className='wl-by';
+        m.textContent='\u201C'+it.message+'\u201D';b.textContent='\u2014 '+it.name;
+        d.appendChild(m);d.appendChild(b);list.appendChild(d);
+      });
+    }
+    function load(){
+      if(!WISHES_URL){items=local();render();return}
+      fetch(WISHES_URL).then(function(r){return r.json()}).then(function(a){if(Array.isArray(a)){items=a;render()}}).catch(function(){items=local();render()});
+    }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var n=nameI.value.trim().slice(0,40),m=msgI.value.trim().slice(0,300);
+      if(!n||!m){st.textContent='Please add your name and a message.';return}
+      if(Date.now()-last<15000){st.textContent='Thank you! Please wait a moment before sending another.';return}
+      last=Date.now();btn.disabled=true;st.textContent='Sending\u2026';
+      var done=function(){items.unshift({name:n,message:m});saveLocal();render();list.scrollTop=0;nameI.value='';msgI.value='';btn.disabled=false;st.textContent='Thank you for your lovely wish! \u{1F90D}'};
+      if(WISHES_URL){
+        fetch(WISHES_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:n,message:m})}).then(done).catch(function(){btn.disabled=false;st.textContent='Could not send. Please try again.'});
+      }else done();
+    });
+    load();
   })();
 
   /* ----- wedding reveal: sections bloom in with drifting petals ----- */
